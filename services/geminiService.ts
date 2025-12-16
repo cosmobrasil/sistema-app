@@ -19,10 +19,15 @@ const buildContext = () => {
 };
 
 export const sendMessageToGemini = async (userMessage: string): Promise<string> => {
-  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+  const apiKey =
+    import.meta.env.VITE_GEMINI_API_KEY ||
+    import.meta.env.GEMINI_API_KEY ||
+    (typeof process !== 'undefined'
+      ? process.env.GEMINI_API_KEY || process.env.API_KEY
+      : undefined);
 
   if (!apiKey || apiKey === 'PLACEHOLDER_API_KEY') {
-    return "Erro de configuração: Chave de API não configurada. Verifique o arquivo .env.local";
+    return "Erro de configuração: Chave de API não configurada. Defina VITE_GEMINI_API_KEY (ou GEMINI_API_KEY) e publique novamente.";
   }
 
   try {
